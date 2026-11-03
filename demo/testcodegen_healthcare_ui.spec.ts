@@ -1,0 +1,54 @@
+import { test, expect } from '@playwright/test';
+
+test('test', async ({ page }) => {
+  await page.goto('https://www.way2automation.com/MediShopWebApp/home.html');
+  await page.getByTestId('header_login_link').click();
+  await page.getByTestId('demo_email').click();
+  await page.locator('body').press('ControlOrMeta+c');
+  await page.getByTestId('email_id').click();
+  await page.getByTestId('email_id').fill('trainer@way2automation.com');
+  await page.getByTestId('demo_password').click();
+  await page.locator('body').press('ControlOrMeta+c');
+  await page.getByTestId('password_id').click();
+  await page.getByTestId('password_id').fill('way2automation');
+  await page.getByTestId('signin_button').click();
+  await page.getByTestId('nav_shop').click();
+  await page.getByTestId('category_chip_fever').click();
+  await page.getByTestId('add_to_cart_p1').click();
+  await page.getByTestId('category_chip_pain_relief').click();
+  await page.getByTestId('product_card_p6').getByText('Pain Relief').click();
+  await page.getByText('Pain ReliefDolo 650Tablets -').click();
+  await page.getByTestId('product_link_p6').click();
+  await page.getByTestId('increase_quantity_button').click({
+    clickCount: 4
+  });
+  await page.getByTestId('product_detail_add_to_cart_button').click();
+  await page.getByTestId('cart_button').click();
+  await page.getByTestId('promo_code_input').click();
+  await page.getByTestId('promo_code_input').fill('WAY2SAVE');
+  await page.getByTestId('apply_promo_button').click();
+  await page.getByTestId('cart_checkout_button').click();
+  await page.getByTestId('checkout_name_input').click();
+  await page.getByTestId('checkout_name_input').click();
+  await page.getByTestId('checkout_house_input').click();
+  await page.getByTestId('checkout_house_input').fill('23, fairhuytgj, dr');
+  await page.getByTestId('checkout_state_input').click();
+  await page.getByTestId('checkout_state_input').fill('texas');
+  await page.getByTestId('checkout_city_input').click();
+  await page.getByTestId('checkout_city_input').fill('dallas');
+  await page.getByTestId('checkout_pincode_input').click();
+  await page.getByTestId('checkout_pincode_input').fill('12234');
+  await page.getByTestId('checkout_country_select').selectOption('United States');
+  await page.getByTestId('checkout_notes_input').click();
+  await page.getByTestId('checkout_notes_input').fill('drop at door');
+  await page.getByTestId('card_number_input').click();
+  await page.getByTestId('card_number_input').fill('2222 2222 2222 2222');
+  await page.getByTestId('card_expiry_input').click();
+  await page.getByTestId('card_expiry_input').fill('12/28');
+  await page.getByTestId('card_cvv_input').click();
+  await page.getByTestId('card_cvv_input').fill('123');
+  await page.getByTestId('card_name_input').click();
+  await page.getByTestId('card_name_input').fill('asdefg sdf');
+  await page.getByTestId('terms_checkbox').check();
+  await page.getByTestId('checkout_place_order_button').click();
+});
