@@ -9,6 +9,8 @@ test.describe('JSONPlaceholder API Testing with Playwright & TypeScript', () => 
             const response = await request.get(`${BASE_URL}/posts/1`);
             expect(response.ok()).toBeTruthy();
             expect(response.status()).toBe(200);
+
+            
             const responseBody: Post = await response.json();
             expect(responseBody.id).toBe(1);
             expect(responseBody.title).toBeDefined();

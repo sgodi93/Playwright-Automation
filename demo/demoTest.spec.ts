@@ -6,6 +6,7 @@ test.describe('SauceDemo E-Commerce End-to-End Tests', () => {
     test.beforeEach(async ({ page }) => {
         await page.goto('https://www.saucedemo.com/');
     });
+    
  test('test', async ({ page }) => {
   await page.goto('https://www.wikipedia.org/');
   await page.getByRole('searchbox', { name: 'Search Wikipedia' }).click();
